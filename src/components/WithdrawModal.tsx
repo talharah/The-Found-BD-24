@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { X, ArrowUpRight, Wallet, AlertCircle, ShieldCheck } from 'lucide-react';
+import { X, ArrowUpRight, ArrowLeft, Wallet, AlertCircle, ShieldCheck } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { PaymentMethod } from '../types';
+import { useModalBack } from '../hooks/useModalBack';
 
 export const WithdrawModal: React.FC = () => {
   const { 
@@ -17,6 +18,8 @@ export const WithdrawModal: React.FC = () => {
   const [method, setMethod] = useState<PaymentMethod>('bKash');
   const [accountNumber, setAccountNumber] = useState<string>(currentUser?.phone || '');
   const [amount, setAmount] = useState<string>('300');
+
+  useModalBack(isWithdrawModalOpen, () => setIsWithdrawModalOpen(false));
 
   if (!isWithdrawModalOpen || !currentUser) return null;
 
@@ -45,16 +48,28 @@ export const WithdrawModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-xs z-50 flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-white rounded-3xl border border-slate-200 max-w-md w-full p-6 sm:p-7 space-y-5 shadow-2xl relative animate-in zoom-in-95 my-8">
+    <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-xs z-50 flex p-0 sm:p-4 overflow-y-auto overscroll-contain">
+      <div className="bg-white sm:rounded-3xl sm:border border-slate-200 max-w-md w-full px-5 pb-6 sm:px-7 space-y-5 shadow-2xl relative animate-in zoom-in-95 m-auto min-h-screen sm:min-h-0">
         
-        {/* Close Button */}
-        <button
-          onClick={() => setIsWithdrawModalOpen(false)}
-          className="absolute top-5 right-5 text-slate-400 hover:text-slate-600 transition"
-        >
-          <X className="w-5 h-5" />
-        </button>
+        {/* Sticky Back Bar (always visible on mobile) */}
+        <div className="sticky top-0 z-10 -mx-5 sm:-mx-7 px-5 sm:px-7 py-3 bg-white/95 backdrop-blur border-b border-slate-100 flex items-center justify-between">
+          <button
+            type="button"
+            onClick={() => setIsWithdrawModalOpen(false)}
+            className="flex items-center space-x-1.5 text-sm font-bold text-slate-700 hover:text-slate-900 py-1 pr-3"
+          >
+            <ArrowLeft className="w-5 h-5" />
+            <span>ফিরে যান</span>
+          </button>
+          <button
+            type="button"
+            aria-label="Close"
+            onClick={() => setIsWithdrawModalOpen(false)}
+            className="w-9 h-9 flex items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 transition"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
 
         {/* Modal Header */}
         <div className="flex items-center space-x-3 border-b border-slate-100 pb-4">
