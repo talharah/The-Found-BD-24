@@ -33,7 +33,8 @@ const MainContent: React.FC = () => {
     activeTab, 
     setActiveTab, 
     setIsAdminModalOpen, 
-    toast 
+    toast,
+    settings
   } = useApp();
 
   return (
@@ -202,7 +203,7 @@ const MainContent: React.FC = () => {
               </p>
               <div className="pt-1 flex flex-col space-y-2">
                 <a
-                  href="https://t.me/TopMoney24Support"
+                  href={settings.supportTelegram || 'https://t.me/TopMoney24Support'}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-3 py-2 rounded-xl bg-blue-600/30 hover:bg-blue-600/50 border border-blue-500/40 text-cyan-300 font-bold text-xs flex items-center space-x-1.5 transition"
@@ -211,7 +212,7 @@ const MainContent: React.FC = () => {
                   <span>টেলিগ্রাম সাপোর্ট গ্রুপ</span>
                 </a>
                 <a
-                  href="https://wa.me/8801825937544"
+                  href={`https://wa.me/${(settings.supportWhatsapp || '8801825937544').replace(/[^0-9]/g, '')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-3 py-2 rounded-xl bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center space-x-1.5 transition"
